@@ -13,9 +13,10 @@ Built for Toggle Wars: The Flagsmith Experimentation Hackathon (Nov 26-29, 2026)
 **Track 01 (Test Something Real)**, **Track 02 (AI Agents and Feature Flags)** and
 **Track 04 (Flagsmith Agent Skills)**.
 
-> **Results status.** Experiment `error-style-v1` is still running. Every result below is an <!-- SA-17 PLACEHOLDER: replace the interim results-status note with the final status -->
-> **interim** read (Flagsmith results as of 2026-11-26 18:02 UTC), before the pre-registered
-> stopping rule is met. Final numbers replace the marked placeholders at the cut-off.
+> **Results status: final.** Experiment `error-style-v1` met its pre-registered stopping rule
+> (75 exposed sessions per arm) and ended on 2026-11-28 22:09 UTC. Decision: **keep control**.
+> Prescriptive errors cut tool calls by 14% but completed fewer tasks correctly, which the
+> pre-registered guardrail does not allow. The numbers below are Flagsmith's final results.
 
 ## Contents
 
@@ -102,29 +103,36 @@ constraints ([`booking/checker.py`](src/second_audience/booking/checker.py)); no
 anything. Exposure is recorded at a session's first styled error, the first moment the arm can
 make a difference.
 
-**Results (interim, not final).** From Flagsmith's results as of 2026-11-26 18:02:13 UTC <!-- SA-17 PLACEHOLDER: interim counts and date; replace with final Flagsmith results -->
-([`reports/error-style-v1/report.md`](reports/error-style-v1/report.md)). Flagsmith's counts
-include 47 lab sessions and 1 field session; the split by source is below.
+**Results (final).** From Flagsmith's final results as of 2026-11-28 22:09:23 UTC, the moment
+the experiment ended ([`reports/error-style-v1/report.md`](reports/error-style-v1/report.md)).
+Flagsmith's counts include 174 lab sessions and 1 field session. Every ledger count matched
+Flagsmith's exactly (report section 4).
 
 | Arm | Exposed (n) | Mean tool calls | Completed correctly | Wrong bookings |
 |---|---|---|---|---|
-| Informative (`control`) | 23 | 4.435 | 23 of 23 | 0 |
-| Prescriptive | 25 | 3.880 | 23 of 25 | 0 |
+| Informative (`control`) | 95 | 4.358 | 95 of 95 | 0 |
+| Prescriptive | 80 | 3.737 | 74 of 80 | 0 |
 
-By source (ledger, report section 6): lab control 23 sessions, 100% correct, 4.43 mean calls;
-lab prescriptive 24 sessions, 91.7% correct, 3.92 mean calls; field prescriptive 1 session,
-correct, 3 calls; field control none. Both prescriptive sessions that did not complete were on
-aligned scenarios (aligned prescriptive 83.3% of 12; trap prescriptive 100% of 13) and on
-gemini-3.5-flash-lite, and ended with no booking (report sections 6 and 7). No session in
-either arm made a wrong booking, including on traps.
+| Metric (prescriptive against control) | Lift | 95% credible interval | Win probability |
+|---|---|---|---|
+| Tool calls per session (primary, lower is better) | -14.2% | -21.7% to -6.8% | 1.000 |
+| Task completed correctly (guardrail) | -7.5% | -13.3% to -1.7% | 0.006 |
+| Wrong booking (guardrail) | no inference (0 events in both arms) | n/a | n/a |
 
-Final results: [SA-17 PLACEHOLDER: final exposed counts, means, lift, credible interval and
-win probability from the final Flagsmith results]
+Of the 6 prescriptive sessions that did not complete correctly, 3 ended with no booking
+(gemini-3.5-flash-lite, aligned scenarios) and 3 were abandoned before they finished
+(gemini-3.1-flash-lite, trap scenarios); Flagsmith counts both as not completed. None made a
+wrong booking: no session in either arm did, including on traps (report sections 6 and 7).
 
-**Decision.** Interim: **inconclusive**. The stopping rule (75 exposed sessions per arm, or <!-- SA-17 PLACEHOLDER: interim decision; replace with the recorded sa ship decision -->
-the hard end 2026-11-29 06:30 UTC) is not met, so no winner is named; lift, intervals and win
-probability are withheld by design. Final decision: [SA-17 PLACEHOLDER: decision recorded by
-`sa ship`].
+**Decision: keep control** (`keep_control`, recorded by `sa ship` on 2026-11-28 22:09 UTC).
+Prescriptive cleared the primary threshold (win probability 1.000 against 0.95), but its
+credible interval on correct completion lies entirely below zero, so the pre-registered rule
+keeps the informative style. Flagsmith ended experiment 680 with rollout `control`, and a
+smoke session confirmed the server serves it ([`decision.md`](reports/error-style-v1/decision.md)).
+The per-model rollout (`sa ship --per-model`) found no model that met its rule, so nothing
+changed. Lab traffic came from two Gemini Flash-Lite models and, after both reached their
+daily quota, from Claude Haiku (amendment A1 in `HYPOTHESIS.md`, decided from enrolment counts
+only).
 
 Full write-up: [`docs/RESULTS.md`](docs/RESULTS.md). Pre-registration:
 [`HYPOTHESIS.md`](HYPOTHESIS.md).
@@ -338,13 +346,10 @@ through it:
 - **The operator saves real work and keeps a human in charge.** One approved command sets up
   a pre-registered experiment; one report replaces manual exports and spreadsheets; one
   approved command ends it and verifies the rollout.
-- **Interim read (lab sessions only, not a finding):** mean tool calls were 3.92 in the <!-- SA-17 PLACEHOLDER: interim read; replace with the final finding -->
-  prescriptive arm (24 sessions) against 4.43 in control (23), and no exposed session made a
-  wrong booking, including on traps. The lower prescriptive mean is not a win: it includes the two
-  prescriptive sessions that ended without a booking, and a session that gives up early uses
-  few calls (the confound `HYPOTHESIS.md` section 14 names). There is no inference from
-  Flagsmith yet and the stopping rule is not met. Final finding: [SA-17 PLACEHOLDER: final
-  finding in one sentence].
+- **The finding:** errors that suggest a fix made agents 14% more efficient (3.74 against
+  4.36 tool calls per session) but less reliable (92.5% against 100% of tasks completed
+  correctly), so the guardrail kept the plain informative error. A "helpful" error carries
+  that trade-off, and a choice made by taste would never see it.
 
 ## Creativity
 
@@ -631,25 +636,27 @@ While an experiment is running, use `uv run pytest -m "not network"`.
 
 ## Limitations
 
-- **Lab population from one provider.** Lab traffic comes from two small Gemini Flash-Lite
-  models (`gemini-3.1-flash-lite`, `gemini-3.5-flash-lite`) on free quota. Results may not carry
-  over to larger models or other providers.
+- **A mixed lab population.** Lab traffic comes from two small Gemini Flash-Lite models
+  (`gemini-3.1-flash-lite`, `gemini-3.5-flash-lite`) on free quota and, after both reached
+  their daily limit, from `claude-haiku-5-5` through Claude Code (`HYPOTHESIS.md` amendment
+  A1, decided from enrolment counts only). Claude Code runs its own agent loop, and Haiku
+  reached a styled error less often (23% of sessions, against 30% and 62%). Results may not
+  carry over to other models.
 - **A reference server, not a production system.** Twelve synthetic scenarios in one fictional
   office. The trap share (5 of 12) is a design choice, not an estimate of how often real
   suggestions are wrong. The lab prompt asks agents to book directly, which raises exposure.
 - **Sample size and intervals.** At the pre-registered 75 exposed sessions per arm, only large
   effects can reach a 0.95 win probability; a null result means "no large effect found". The
-  interim read has 23 and 25 exposed sessions, and Flagsmith returns no inference for a metric <!-- SA-17 PLACEHOLDER: interim exposure counts (23 and 25); update to final -->
-  until each arm has at least 50 identities and 5 conversions, so the interim report shows no
-  lift or interval. Guardrails with few
-  events may be reported from ledger counts only (`HYPOTHESIS.md` section 10).
+  final read has 95 and 80 exposed sessions. Flagsmith returns no inference for a metric until
+  each arm has at least 50 identities and 5 conversions; with no wrong booking in either arm,
+  that guardrail is reported from ledger counts only (`HYPOTHESIS.md` section 10).
 - **Per-session identity.** Each session is a new Flagsmith identity, so the same agent can
   land in both arms across sessions. Sessions are the unit of analysis, not agents or users.
 - **Exploratory breakdowns.** Breakdowns by scenario kind, model and source come from the
-  ledger, were not pre-registered as decision criteria, and every cell by scenario kind or
-  model holds fewer than 20 sessions.
-- **Field sessions are few.** One field session in the interim data. Flagsmith's results mix
-  lab and field (they cannot be split by trait); the ledger reports them apart. <!-- SA-17 PLACEHOLDER: interim field-session count; update to final -->
+  ledger and were not pre-registered as decision criteria; several cells by model hold fewer
+  than 20 sessions.
+- **Field sessions are few.** One field session in the final data. Flagsmith's results mix
+  lab and field (they cannot be split by trait); the ledger reports them apart.
 - **The primary metric changed before the start.** The pilot put correct completion at its
   ceiling, so tool calls became primary, before the experiment started (`HYPOTHESIS.md`
   section 2).
