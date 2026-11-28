@@ -10,7 +10,8 @@ as the engine.
 **Demo video:** [SA-17 PLACEHOLDER: video link]
 
 Built for Toggle Wars: The Flagsmith Experimentation Hackathon (Nov 26-29, 2026). Entered in
-**Track 01 (Test Something Real)** and **Track 02 (AI Agents and Feature Flags)**.
+**Track 01 (Test Something Real)**, **Track 02 (AI Agents and Feature Flags)** and
+**Track 04 (Flagsmith Agent Skills)**.
 
 > **Results status.** Experiment `error-style-v1` is still running. Every result below is an <!-- SA-17 PLACEHOLDER: replace the interim results-status note with the final status -->
 > **interim** read (Flagsmith results as of 2026-11-26 18:02 UTC), before the pre-registered
@@ -21,6 +22,7 @@ Built for Toggle Wars: The Flagsmith Experimentation Hackathon (Nov 26-29, 2026)
 - [The idea](#the-idea)
 - [What we tested (Track 01)](#what-we-tested-track-01)
 - [The operator agent (Track 02)](#the-operator-agent-track-02)
+- [Agent Skill: run a disciplined experiment (Track 04)](#agent-skill-run-a-disciplined-experiment-track-04)
 - [Try it with your own agent](#try-it-with-your-own-agent)
 - [Use of Flagsmith](#use-of-flagsmith) · [Impact](#impact) · [Creativity](#creativity) · [Demo video](#demo-video)
 - [Architecture](#architecture)
@@ -225,6 +227,34 @@ flag, then a smoke session that confirms the served style). The human writes the
 approves the start, reviews the report and any proposal, and approves the ship. The decision
 rule itself is fixed in `HYPOTHESIS.md` before the start, so the agent cannot pick a winner
 by its own judgement, and it refuses to name one before the stopping rule is met.
+
+## Agent Skill: run a disciplined experiment (Track 04)
+
+[`skills/flagsmith-run-experiment/`](skills/flagsmith-run-experiment/SKILL.md) packages the
+experiment lifecycle this project proved as a stand-alone
+[Agent Skill](https://agentskills.io/specification). It drives only the Flagsmith CLI
+(`flagsmith` and `flagsmith api`) and depends on nothing else in this repository. It has six
+phases: preflight, pre-register, create, start, check, and decide and roll out. Each phase
+writes its exit condition to a state file, so a new session resumes where the last one stopped
+instead of listing everything again.
+
+What it enforces, beyond running the commands:
+
+- **A hypothesis committed first.** The agent fills and commits `experiments/<slug>.md`
+  (metric, minimum exposure, decision rule, end date, rollback) before it creates anything.
+- **No early verdicts.** Before the stopping rule is met it reports exposures per arm and
+  declines to name a leader, even when asked.
+- **Confirmation and rollback.** It shows the exact command and waits for an explicit yes
+  before starting and before ending the experiment, records the rollback command before the
+  change, and prints it after.
+- **Token efficiency.** Every read has a `--jq` filter that returns only the fields the next
+  step needs. `SKILL.md` is short, and the agent opens the command and pitfall references only
+  in the phases that need them.
+
+To install it, copy the directory into an agent's skills folder (for Claude Code,
+`.claude/skills/`). The demo run on a throwaway flag in Development, with its token counts and
+the before and after of the tightening pass, is in
+[`EVIDENCE.md`](skills/flagsmith-run-experiment/EVIDENCE.md).
 
 ## Try it with your own agent
 
