@@ -45,6 +45,9 @@ that metric. This is why the minimum exposure per arm is at least 50.
 - **`pass --yes to confirm`.** CLI writes need `--yes` outside an interactive terminal.
 - **403 on an `api/v1/environments/<x>/...` path.** Use the client-side environment key, not
   the numeric environment ID.
+- **A `--jq` filter with a string literal fails on Windows PowerShell 5.1.** It strips the
+  inner double quotes before the CLI sees them. Run such commands from a POSIX shell (Git
+  Bash), or filter on a number instead of a string.
 
 ## Surprises when creating or cleaning up
 
