@@ -106,8 +106,8 @@ class Allocation(_Strict):
     @classmethod
     def _sums_to_100(cls, split: dict[str, float]) -> dict[str, float]:
         """Weights are percentages of enrolled identities."""
-        if any(weight < 0 for weight in split.values()):
-            raise ValueError("split weights must not be negative")
+        if any(weight <= 0 for weight in split.values()):
+            raise ValueError("split weights must be above 0")
         if abs(sum(split.values()) - 100) > 1e-9:
             raise ValueError(f"split must sum to 100, got {sum(split.values())}")
         return split

@@ -41,11 +41,10 @@ from second_audience.booking.world import Booking, BookingRequest, Room, format_
 from second_audience.config import Settings, get_settings
 from second_audience.core.controls import Controls
 from second_audience.core.experiment import (
-    ExperimentClient,
     FlagsmithExperimentClient,
-    NullExperimentClient,
 )
 from second_audience.core.ledger import FLAGSMITH_AUDIT, Ledger, make_engine
+from second_audience.core.middleware import experiment_client_from_settings
 
 logger = logging.getLogger(__name__)
 
@@ -346,21 +345,10 @@ def _parse_date(value: str) -> date:
     return date.fromisoformat(value)
 
 
-def experiment_client_from_settings(settings: Settings) -> ExperimentClient:
-    """The Flagsmith client, or an offline control-style client when no key is configured."""
-    if settings.flagsmith_environment_key is None:
-        logger.warning(
-            "FLAGSMITH_ENVIRONMENT_KEY is not set: every session gets the control style "
-            "outside any experiment"
-        )
-        return NullExperimentClient()
-    return FlagsmithExperimentClient.from_settings(settings)
-
-
 def server_from_settings(settings: Settings) -> FastMCP:
     """Build the server on the configured ledger and experiment client, with health probes."""
     ledger = Ledger(make_engine(settings))
-    experiment = experiment_client_from_settings(settings)
+    experiment = experiment_client_from_settings(settings, settings.sa_flag_name)
     manager = SessionManager(
         ledger,
         experiment,

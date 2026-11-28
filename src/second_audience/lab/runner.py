@@ -386,7 +386,9 @@ def _models(settings: Settings) -> list[str]:
 
 def _cmd_plan(ledger: Ledger, settings: Settings, replicates: int, seed: int | None) -> None:
     """Add replicates to the plan and print what was added."""
-    result = plan_runs(ledger, _models(settings), replicates, seed or secrets.randbelow(2**31))
+    result = plan_runs(
+        ledger, _models(settings), replicates, secrets.randbelow(2**31) if seed is None else seed
+    )
     print(f"added {result.added} runs, seed {result.seed}")
     for model, (first, last) in result.replicates.items():
         print(f"  {model}: replicates {first}-{last}")

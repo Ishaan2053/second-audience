@@ -346,6 +346,19 @@ def test_ship_smoke_sessions_are_left_out(spec: ExperimentSpec, state: RunState)
     assert analysis == run(spec, state, results_json())
 
 
+def test_sessions_after_the_hard_end_are_left_out(spec: ExperimentSpec, state: RunState) -> None:
+    late = record(
+        "prescriptive",
+        kind="trap",
+        final_state="incorrect",
+        in_experiment=False,
+        at=spec.stopping_rule.hard_end + timedelta(minutes=5),
+    )
+    analysis = run(spec, state, results_json(), records=[*RECORDS, late])
+    assert late not in analysis.records
+    assert analysis == run(spec, state, results_json())
+
+
 def test_a_field_client_cannot_hide_as_a_smoke_session(
     spec: ExperimentSpec, state: RunState
 ) -> None:

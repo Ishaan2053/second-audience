@@ -627,6 +627,15 @@ While an experiment is running, use `uv run pytest -m "not network"`.
 - **Public endpoint.** A free host that sleeps when idle (about a minute to wake). The per-IP
   limit reads the leftmost `X-Forwarded-For` entry, which a client can spoof; the global
   session cap bounds the load either way.
+- **Follow-up experiments from `sa propose`.** These were found by the release review and are
+  left for after the hackathon, since they only affect a second experiment:
+  - A proposal reuses the source flag, but `sa start` refuses a flag that still carries the
+    old variant.
+  - The proposal copies the source's hard end, which has usually passed by then.
+  - Report prose and the demo replay describe the arms as in `error-style-v1` (control =
+    informative), which is wrong when control is a different style.
+- **Lab transcript note.** When a model's final turn is a plain reply on the turn limit, the
+  runner's closing note says "turn limit reached". Outcomes and counts are unaffected.
 
 ## About this build
 
