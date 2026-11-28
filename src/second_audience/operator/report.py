@@ -36,8 +36,9 @@ HYPOTHESIS_LINK = "../../HYPOTHESIS.md"
 EXPLORATORY = "Exploratory: not pre-registered as decision criteria; small samples."
 
 FIXED_LIMITATIONS = (
-    "Lab traffic comes from two small Gemini Flash-Lite models on free quota; results may not "
-    "carry over to larger models or other providers.",
+    "Lab traffic comes mostly from two small Gemini Flash-Lite models on free quota, with a "
+    "Claude model (Claude Haiku through Claude Code) added mid-experiment for sample size "
+    "(HYPOTHESIS.md, amendment A1); results may not carry over to other models.",
     "Twelve synthetic scenarios in one fictional office; the trap share (5 of 12) is a design "
     "choice, not an estimate of how often real suggestions are wrong.",
     "Flagsmith's results include lab and field sessions together (its results cannot be split "

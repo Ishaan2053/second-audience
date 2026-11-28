@@ -851,3 +851,20 @@ Run on 2026-11-28 UTC in **Development** only, on throwaway flags that were dele
 - **Command allow-lists match whole commands.** A headless agent's compound commands (shell
   variables, `;`, PowerShell `if ($?)`) were denied under `--permission-mode dontAsk` with
   `flagsmith`/`git` allowed, so the skill asks for one plain command per call.
+
+## SA-19: a second lab model (2026-11-29)
+
+- **`gemini-2.5-flash` cannot call functions on the SDK's default API version.** google-genai
+  3.6.1 sends `v1`, which answers 400 "Function calling is not enabled for api version v1. Use
+  api version v1beta instead." The Flash-Lite models call functions on `v1`. A one-off request
+  on `v1beta` worked.
+- **`gemini-3.6-flash` answered 503 "high demand"** on all 11 attempts over about 15 minutes.
+- **Headless Claude Code as a lab subject.** `claude --print` with `--system-prompt` (replaces
+  the default prompt), `--tools ""`, `--strict-mcp-config`, `--setting-sources ""` and an empty
+  working directory loads no CLAUDE.md, hooks, skills or memory; the model reports only a short
+  environment note and a user-context note besides the system prompt. `--bare` would be
+  stricter but requires `ANTHROPIC_API_KEY` (no OAuth). There is no `--max-turns` flag in
+  2.1.332; the server's tool-call budget bounds a session. MCP servers in `--mcp-config` accept
+  `headers`, so the lab key and model label reach the server as for the Gemini runner.
+- **Claude Haiku checks before it books.** In the 24-session pilot about 28% of sessions
+  reached a styled error, against 46% for Gemini Flash-Lite, at about $0.0016 per session.

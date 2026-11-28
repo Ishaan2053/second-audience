@@ -229,3 +229,33 @@ the system prompt above, the lab model list, and the spec. The commit hash is re
   experiment started, and this file records why.
 - **Field traffic is uncontrolled.** Its volume, agents and prompts are unknown, which is why
   it is labelled and reported separately.
+
+## Amendment A1 (2026-11-29 02:40 IST): a Claude model joins the lab population
+
+**What changed.** Lab sessions from `claude-haiku-5-5` are added to the population in section 5,
+alongside the two Gemini Flash-Lite models. They are driven through the headless Claude Code CLI
+(`second_audience.lab.claude_cli`, SA-19) rather than the Gemini runner's own loop. Everything the
+comparison depends on is unchanged: the scenarios and briefs, the suggestion heuristic, the error
+rendering, the tool schema, the system prompt in section 8 (passed verbatim, replacing Claude
+Code's own), the task message, the server's tool-call budget, the stopping rule and the hard end
+(2026-11-29 12:00 IST). The sessions are tagged `source = lab` with `agent_label =
+claude-haiku-5-5`, and the report shows them as a separate model row.
+
+**Why.** Sample size only. Both Gemini models reached their free-tier daily limit (500 requests
+per model) on 2026-11-28 and stay parked until 13:30 IST, after the hard end. At that point the
+exposed counts were 60 (prescriptive) and 70 (control), below the 75 per arm in section 10.
+`gemini-2.5-flash` cannot call functions on the API version the runner uses, and
+`gemini-3.6-flash` returned 503 on every attempt. The decision was made from enrolment counts
+alone: no outcome, metric or win probability for either arm was looked at.
+
+**Differences to keep in mind.**
+
+- A different, larger provider's model joins mid-experiment, so the population is mixed. The
+  pre-registered decision reads Flagsmith's pooled result as before; the by-model breakdown in
+  the report shows each model separately.
+- Claude Code runs the agent loop: it has no 15-turn cap of its own (the server's tool-call
+  budget still ends the session), and it adds a short note on the environment to the context.
+  No project instructions, settings, hooks or memory are loaded; the working directory is empty.
+- Pilot (24 sessions plus one smoke session on an isolated local server, outside the
+  experiment): all completed and finished by the model; 7 of 25 sessions reached a styled error (about 28%, against 46% for
+  the Gemini pilot), because Claude tends to check availability before booking.
