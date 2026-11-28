@@ -42,6 +42,8 @@ class Settings(BaseSettings):
     sa_lab_requests_per_day: int = Field(default=400, gt=0)
     sa_lab_concurrency: int = Field(default=1, ge=1, le=3)
     sa_operator_model: str = "gemini-3.5-flash-lite"
+    sa_lab_claude_model: str = "claude-haiku-5-5"
+    sa_claude_cli: str = "claude"
 
     sa_max_tool_calls: int = Field(default=12, gt=0)
     sa_session_idle_seconds: int = Field(default=600, gt=0)

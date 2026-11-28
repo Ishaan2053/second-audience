@@ -836,3 +836,40 @@ the project while the run lasted and were then deleted.
 - **Cleanup.** The segment, the flag (which deletes experiment 1670) and the three Development
   metrics `sa start` created were deleted; `segment list` is empty and the feature list is
   back to `error_style`, `field_enabled`, `field_limits`.
+
+## Agent Skill demo runs (SA-23)
+
+Run on 2026-11-28 UTC in **Development** only, on throwaway flags that were deleted afterwards
+(details and token tables in `skills/flagsmith-run-experiment/EVIDENCE.md`).
+
+- **A wrongly named event is ignored without any error.** Events sent as `Demo_Signup` to a
+  metric on `demo_signup` were accepted by the SDK and never counted: 11 of them in each run,
+  and the results matched the correctly named events exactly (15 and 35, then 15 and 33).
+- **`feature create --jq '{id, name}'` returns the new feature on stdout; `feature variant add`
+  does not.** Its only output is the stderr line `✓ Added variant <value> (<option id>)`.
+- **`flag update <flag> --weight <key>=0 --yes` undoes a shipped variant.** After
+  `complete/` with `variant`, it set the option back to 0% and a fresh identity was served the
+  control value (`flagsmith evaluate --identity ...`).
+- **`claude -p --output-format json` reports cumulative usage when resumed.** `modelUsage` and
+  `total_cost_usd` cover the whole session, so per-turn figures are differences between turns.
+  The top-level `usage` is per call but counts the main model only.
+- **Command allow-lists match whole commands.** A headless agent's compound commands (shell
+  variables, `;`, PowerShell `if ($?)`) were denied under `--permission-mode dontAsk` with
+  `flagsmith`/`git` allowed, so the skill asks for one plain command per call.
+
+## SA-19: a second lab model (2026-11-29)
+
+- **`gemini-2.5-flash` cannot call functions on the SDK's default API version.** google-genai
+  3.6.1 sends `v1`, which answers 400 "Function calling is not enabled for api version v1. Use
+  api version v1beta instead." The Flash-Lite models call functions on `v1`. A one-off request
+  on `v1beta` worked.
+- **`gemini-3.6-flash` answered 503 "high demand"** on all 11 attempts over about 15 minutes.
+- **Headless Claude Code as a lab subject.** `claude --print` with `--system-prompt` (replaces
+  the default prompt), `--tools ""`, `--strict-mcp-config`, `--setting-sources ""` and an empty
+  working directory loads no CLAUDE.md, hooks, skills or memory; the model reports only a short
+  environment note and a user-context note besides the system prompt. `--bare` would be
+  stricter but requires `ANTHROPIC_API_KEY` (no OAuth). There is no `--max-turns` flag in
+  2.1.332; the server's tool-call budget bounds a session. MCP servers in `--mcp-config` accept
+  `headers`, so the lab key and model label reach the server as for the Gemini runner.
+- **Claude Haiku checks before it books.** In the 24-session pilot about 28% of sessions
+  reached a styled error, against 46% for Gemini Flash-Lite, at about $0.0016 per session.
