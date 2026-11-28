@@ -121,6 +121,8 @@ must be set explicitly.
 | `SA_LAB_REQUESTS_PER_MINUTE` | lab | pacing per model, default 8 |
 | `SA_LAB_REQUESTS_PER_DAY` | lab | per-model daily budget before parking, default 400 |
 | `SA_LAB_CONCURRENCY` | lab | sessions at once, 1 to 3, default 1 |
+| `SA_LAB_CLAUDE_MODEL` | lab (Claude driver) | Claude model the Claude Code driver runs, default `claude-haiku-5-5` |
+| `SA_CLAUDE_CLI` | lab (Claude driver) | Claude Code executable, default `claude` |
 | `SA_OPERATOR_MODEL` | operator | Gemini model that drafts the prose of `sa report` and the proposals of `sa propose`, default `gemini-3.5-flash-lite` |
 | `SA_MAX_TOOL_CALLS` | server | per-session budget, default 12 |
 | `SA_SESSION_IDLE_SECONDS` | server | default 600 |

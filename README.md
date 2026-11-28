@@ -598,6 +598,8 @@ lists every variable. With `SA_ENV=prod`, `FLAGSMITH_ENVIRONMENT_KEY`, `SA_DATAB
 | `SA_LAB_REQUESTS_PER_MINUTE` | `8` | lab | pacing per model |
 | `SA_LAB_REQUESTS_PER_DAY` | `400` | lab | per-model daily budget before parking |
 | `SA_LAB_CONCURRENCY` | `1` | lab | sessions at once, 1 to 3 |
+| `SA_LAB_CLAUDE_MODEL` | `claude-haiku-5-5` | lab (Claude driver) | Claude model the Claude Code driver runs |
+| `SA_CLAUDE_CLI` | `claude` | lab (Claude driver) | Claude Code executable |
 | `SA_OPERATOR_MODEL` | `gemini-3.5-flash-lite` | operator | drafts report prose and proposals |
 | `SA_MAX_TOOL_CALLS` | `12` | server | per-session tool-call budget |
 | `SA_SESSION_IDLE_SECONDS` | `600` | server | idle timeout |
