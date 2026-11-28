@@ -12,7 +12,8 @@ subjects and Flagsmith Experimentation as the engine.
 
 It is an entry for **Toggle Wars: The Flagsmith Experimentation Hackathon**
 (Nov 26, 8:00 AM IST to Nov 29, 8:00 PM IST, 2026), entered in Track 01 (Test Something
-Real) and Track 02 (AI Agents and Feature Flags). Solo developer, part-time, 20-28 hours.
+Real), Track 02 (AI Agents and Feature Flags) and Track 04 (Flagsmith Agent Skills, the
+stand-alone skill in `skills/`). Solo developer, part-time, 20-28 hours.
 
 Three parts:
 
