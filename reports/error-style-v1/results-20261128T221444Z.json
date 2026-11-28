@@ -1,0 +1,196 @@
+{
+  "results": {
+    "as_of": "2026-11-28T22:09:23.172886Z",
+    "last_error_at": null,
+    "refresh_requested_at": "2026-11-28T22:14:45.377221Z",
+    "payload": {
+      "metrics": [
+        {
+          "variants": {
+            "control": {
+              "n": 95,
+              "sum": 414.0,
+              "sum_squares": 1864.0
+            },
+            "prescriptive": {
+              "n": 80,
+              "sum": 299.0,
+              "sum_squares": 1261.0
+            }
+          },
+          "inference": {
+            "prescriptive": {
+              "lift": -0.1423611111111112,
+              "ci_low": -0.21712241016047323,
+              "ci_high": -0.06759981206174914,
+              "chance_to_win": 0.9999050852430593
+            }
+          },
+          "metric_id": 665,
+          "conversions_timeseries": null
+        },
+        {
+          "variants": {
+            "control": {
+              "n": 95,
+              "sum": 95.0,
+              "sum_squares": 95.0
+            },
+            "prescriptive": {
+              "n": 80,
+              "sum": 74.0,
+              "sum_squares": 74.0
+            }
+          },
+          "inference": {
+            "prescriptive": {
+              "lift": -0.07499999999999996,
+              "ci_low": -0.13308126189540576,
+              "ci_high": -0.01691873810459415,
+              "chance_to_win": 0.005688672261379479
+            }
+          },
+          "metric_id": 666,
+          "conversions_timeseries": {
+            "points": [
+              {
+                "bucket": "2026-11-26T15:00:00+00:00",
+                "converted_identities": {
+                  "control": 14,
+                  "prescriptive": 12
+                }
+              },
+              {
+                "bucket": "2026-11-26T16:00:00+00:00",
+                "converted_identities": {
+                  "control": 9,
+                  "prescriptive": 11
+                }
+              },
+              {
+                "bucket": "2026-11-28T10:00:00+00:00",
+                "converted_identities": {
+                  "control": 20,
+                  "prescriptive": 15
+                }
+              },
+              {
+                "bucket": "2026-11-28T11:00:00+00:00",
+                "converted_identities": {
+                  "control": 24,
+                  "prescriptive": 11
+                }
+              },
+              {
+                "bucket": "2026-11-28T12:00:00+00:00",
+                "converted_identities": {
+                  "control": 1
+                }
+              },
+              {
+                "bucket": "2026-11-28T15:00:00+00:00",
+                "converted_identities": {
+                  "control": 2,
+                  "prescriptive": 5
+                }
+              },
+              {
+                "bucket": "2026-11-28T21:00:00+00:00",
+                "converted_identities": {
+                  "control": 20,
+                  "prescriptive": 15
+                }
+              },
+              {
+                "bucket": "2026-11-28T22:00:00+00:00",
+                "converted_identities": {
+                  "control": 5,
+                  "prescriptive": 5
+                }
+              }
+            ],
+            "granularity": "hour"
+          }
+        },
+        {
+          "variants": {
+            "control": {
+              "n": 95,
+              "sum": 0.0,
+              "sum_squares": 0.0
+            },
+            "prescriptive": {
+              "n": 80,
+              "sum": 0.0,
+              "sum_squares": 0.0
+            }
+          },
+          "inference": {
+            "prescriptive": null
+          },
+          "metric_id": 667,
+          "conversions_timeseries": {
+            "points": [],
+            "granularity": "hour"
+          }
+        }
+      ],
+      "srm_p_value": null,
+      "exposures_timeseries": {
+        "points": [
+          {
+            "bucket": "2026-11-26T15:00:00+00:00",
+            "new_identities": {
+              "control": 15,
+              "prescriptive": 12
+            }
+          },
+          {
+            "bucket": "2026-11-26T16:00:00+00:00",
+            "new_identities": {
+              "control": 8,
+              "prescriptive": 13
+            }
+          },
+          {
+            "bucket": "2026-11-28T10:00:00+00:00",
+            "new_identities": {
+              "control": 20,
+              "prescriptive": 16
+            }
+          },
+          {
+            "bucket": "2026-11-28T11:00:00+00:00",
+            "new_identities": {
+              "control": 25,
+              "prescriptive": 12
+            }
+          },
+          {
+            "bucket": "2026-11-28T15:00:00+00:00",
+            "new_identities": {
+              "control": 2,
+              "prescriptive": 7
+            }
+          },
+          {
+            "bucket": "2026-11-28T21:00:00+00:00",
+            "new_identities": {
+              "control": 21,
+              "prescriptive": 15
+            }
+          },
+          {
+            "bucket": "2026-11-28T22:00:00+00:00",
+            "new_identities": {
+              "control": 4,
+              "prescriptive": 5
+            }
+          }
+        ],
+        "granularity": "hour"
+      }
+    },
+    "is_final": true
+  }
+}

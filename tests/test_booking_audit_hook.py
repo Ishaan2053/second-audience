@@ -184,6 +184,7 @@ def test_signature_matches_flagsmiths_documented_scheme() -> None:
     )
     assert signature_ok("key", b"body", f"  {sign('key', b'body')}\n")
     assert not signature_ok("key", b"body", None)
+    assert not signature_ok("key", b"body", "éabc")  # non-ASCII header: refused, no error
 
 
 def test_webhook_token_must_be_long_enough() -> None:

@@ -44,7 +44,9 @@ def sign(secret: str, body: bytes) -> str:
 
 def signature_ok(secret: str, body: bytes, received: str | None) -> bool:
     """Whether `received` is the signature of `body`, compared in constant time."""
-    return received is not None and hmac.compare_digest(sign(secret, body), received.strip())
+    if received is None or not received.isascii():
+        return False
+    return hmac.compare_digest(sign(secret, body), received.strip())
 
 
 def _text(value: Any, limit: int) -> str | None:

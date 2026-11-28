@@ -97,6 +97,11 @@ Surprises found while building, with evidence. The Flagsmith questions are answe
   paces at `SA_LAB_REQUESTS_PER_MINUTE=8` and stops at `SA_LAB_REQUESTS_PER_DAY=400` per
   model, both settings. No per-minute or per-day 429 was seen in the pilot, so neither
   limit has been reached yet.
+- **The free-tier RPD is 500 per model (seen 2026-11-28).** With the local cap raised to
+  1,000 for the final night (SA-17), Gemini answered 429 "Quota exceeded for metric
+  `generate_content_free_tier_requests`, limit: 500, model: gemini-3.1-flash-lite" and asked
+  to retry after the midnight-Pacific reset. The 400 default leaves about 100 requests unused
+  per model per day.
 - **Gemini answers 503 and 504 under load.** `503 UNAVAILABLE` ("This model is currently
   experiencing high demand") and `504 DEADLINE_EXCEEDED` ("Deadline expired before operation
   could complete") came back on `gemini-3.1-flash-lite`. Server errors (500, 502, 503, 504)

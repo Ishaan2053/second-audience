@@ -69,6 +69,7 @@ def _mutate(path: str, value: Any) -> dict[str, Any]:
     [
         ("allocation.split", {"control": 50, "prescriptive": 40}, "sum to 100"),
         ("allocation.split", {"control": 50, "other": 50}, "must match the arms"),
+        ("allocation.split", {"control": 100, "prescriptive": 0}, "above 0"),
         ("metrics.1.role", "primary", "exactly one metric must be primary"),
         ("metrics.0.role", "secondary", "exactly one metric must be primary"),
         ("metrics.0.event", "task_done", "unknown event"),

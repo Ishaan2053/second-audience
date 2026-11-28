@@ -455,10 +455,15 @@ def analyse(
     records: list[SessionRecord],
     now: datetime,
 ) -> Analysis:
-    """Compute every section's numbers, without `sa ship` smoke sessions. Two arms only."""
+    """Compute every section's numbers, without `sa ship` smoke sessions. Two arms only.
+
+    Sessions that start after the hard end are not experiment traffic (for example the
+    per-model smoke sessions, which carry real model labels), so they are left out too.
+    """
     if len(spec.arms) != 2 or spec.control.key != CONTROL_KEY:
         raise ValueError("sa report supports two-arm experiments (control and one variant)")
-    records = [r for r in records if not ship_smoke(r)]
+    hard_end = spec.stopping_rule.hard_end
+    records = [r for r in records if not ship_smoke(r) and r.started_at <= hard_end]
     rows = metric_rows(spec, state, results, manual)
     exposures = flagsmith_exposures(spec, rows)
     breakdowns = {title: breakdown(spec, records, key) for title, key in BREAKDOWNS.items()}
