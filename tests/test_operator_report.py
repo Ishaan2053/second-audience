@@ -9,7 +9,7 @@ from typing import Any
 
 import pytest
 from pydantic import SecretStr
-from sqlalchemy import create_engine, select
+from sqlalchemy import create_engine, select, update
 from typer.testing import CliRunner
 
 from second_audience.config import Settings
@@ -19,6 +19,7 @@ from second_audience.core.ledger import (
     Ledger,
     SessionRecord,
     audit_log,
+    sessions,
 )
 from second_audience.operator import cli
 from second_audience.operator.analysis import (
@@ -624,6 +625,15 @@ class Workspace:
             self.ledger.start_session(sid, "s01", "aligned", "lab", "gemini-a", None)
             self.ledger.record_exposure(sid, variant, in_experiment=True)
             self.ledger.finish_session(sid, final, calls, final_state=final)
+        # The ledger stamps rows with the wall clock; pin them inside the experiment window
+        # so the tests do not depend on the day they run (the hard end is 2026-11-29).
+        seeded_at = STARTED + timedelta(hours=1)
+        with create_engine(self.database_url).begin() as conn:
+            conn.execute(
+                update(sessions).values(
+                    started_at=seeded_at, exposed_at=seeded_at, finished_at=seeded_at
+                )
+            )
 
     def audit_rows(self) -> list[Any]:
         engine = create_engine(self.database_url)

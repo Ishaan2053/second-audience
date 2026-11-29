@@ -330,8 +330,8 @@ through it:
   including `experiments/<id>/complete/` to end the experiment and roll out the decision,
   verified live on Development in the setup spike ([`docs/spike-findings.md`](docs/spike-findings.md)).
 - **Screenshots:** the flag, the experiment setup, the metrics, the exposures panel and the
-  interim results view are in [`docs/RESULTS.md`](docs/RESULTS.md#flagsmith-screenshots)
-  [SA-17 PLACEHOLDER: results page at the final cut-off].
+  interim results view are in [`docs/RESULTS.md`](docs/RESULTS.md#flagsmith-screenshots),
+  with the final results page ([`docs/img/flagsmith-results.png`](docs/img/flagsmith-results.png)).
 
   ![Experiment error-style-v1 in Flagsmith](docs/img/flagsmith-experiment-setup.png)
 
@@ -380,7 +380,7 @@ Flagsmith's results page, and connecting an agent to the public endpoint.
 ```mermaid
 flowchart LR
     subgraph Subjects
-        LAB[Lab runner<br/>Gemini models]
+        LAB[Lab runner<br/>Gemini and Claude models]
         FIELD[Field agents<br/>any MCP client]
     end
     subgraph Server["Reference MCP server (FastMCP)"]
@@ -413,7 +413,7 @@ flowchart LR
 |---|---|---|
 | Core middleware | `second_audience.core` | `SecondAudience` (public API), `ExperimentClient` (Flagsmith SDK: assignment, exposure, events), `ErrorStyle`, `Ledger` (SQLAlchemy Core) |
 | Reference server | `second_audience.booking` | FastMCP room-booking server: seven tools, twelve scenarios, suggestion heuristic, checker, field limits, `/healthz` |
-| Lab runner | `second_audience.lab` | Gemini-driven agent sessions over MCP, paced to free-tier quotas, resumable |
+| Lab runner | `second_audience.lab` | Agent sessions over MCP: Gemini models (own loop) and Claude Haiku through the headless Claude Code CLI (amendment A1); paced to free-tier quotas, resumable |
 | Operator agent | `second_audience.operator` | `sa` CLI: doctor, start, status, report, propose, ship |
 | Demo kit | `second_audience.demo` | Read-only side-by-side replay of recorded sessions and pair finder |
 
