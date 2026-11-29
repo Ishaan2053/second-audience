@@ -250,17 +250,20 @@ MCP server, which cannot start experiments. **It started and ended the real Prod
 experiment above.**
 
 ```mermaid
-flowchart LR
-    H[HYPOTHESIS.md<br/>committed] --> D[sa doctor<br/>pre-flight]
-    D --> P[sa start<br/>prints the full plan]
-    P --> G1{{Human types<br/>the slug}}
-    G1 --> R[(Experiment<br/>running)]
-    R --> S[sa status<br/>no leader before<br/>the stopping rule]
-    S --> RP[sa report<br/>reconcile with ledger]
-    RP --> SH[sa ship<br/>applies the<br/>pre-registered rule]
-    SH --> G2{{Human types<br/>ship slug}}
-    G2 --> V[complete + roll out<br/>read back + smoke session]
-    RP --> PR[sa propose<br/>drafts the next<br/>challenger] -.-> H
+flowchart TB
+    subgraph Setup["1 · Set up"]
+        direction LR
+        H[HYPOTHESIS.md<br/>committed first] --> D[sa doctor<br/>pre-flight checks] --> P[sa start<br/>prints the full plan] --> G1{{Human types<br/>the slug}}
+    end
+    subgraph Run["2 · Run"]
+        direction LR
+        R[(Experiment<br/>running)] --> S[sa status<br/>no leader before<br/>the stopping rule] --> RP[sa report<br/>reconciles with<br/>the ledger] --> PR[sa propose<br/>drafts the next<br/>challenger]
+    end
+    subgraph Decide["3 · Decide"]
+        direction LR
+        SH[sa ship<br/>applies the<br/>pre-registered rule] --> G2{{Human types<br/>ship slug}} --> V[complete + roll out<br/>read back + smoke session]
+    end
+    Setup --> Run --> Decide
 ```
 
 | Command | What it does | Writes to Flagsmith? | Human step |
