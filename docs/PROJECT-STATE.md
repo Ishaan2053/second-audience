@@ -46,7 +46,7 @@ the public server.
 | Public endpoint | Live at `https://second-audience.onrender.com`; `/healthz` ok |
 | README and `docs/RESULTS.md` | Final numbers and decision filled; final results screenshot added (SA-17b) |
 | Audit-log webhook | Live and verified end to end (SA-22a) |
-| Remaining (developer) | Record the demo video, add its link (2 README placeholders), run `/ship`, submit |
+| Remaining (developer) | Run `/ship`, submit (the demo video is recorded and linked: <https://youtu.be/61mylo0vono>) |
 
 ## 4. What is built
 
@@ -177,7 +177,7 @@ Sources: [`reports/error-style-v1/report.md`](../reports/error-style-v1/report.m
 |---|---|---|---|
 | 1 | Record the demo video (about 3:00) | Developer | Follow `docs/demo-video-prep.md`. Blur the Flagsmith login email in the `sa start` checks. |
 | 2 | Upload it; test the link in a private window | Developer | |
-| 3 | Fill the 2 video-link placeholders | Developer or agent | `README.md` lines 10 and 371: search `SA-17 PLACEHOLDER`. A small PR. |
+| 3 | ~~Fill the 2 video-link placeholders~~ | Done in SA-17c | The README links <https://youtu.be/61mylo0vono>; setup reference moved to `docs/SETUP.md`. |
 | 4 | Run `/ship` | Developer | Mandatory under the project's workflow; only the developer can start it. |
 | 5 | Submit the form | Developer | Repository link, README, video link, Tracks 01, 02 and 04; before 18:00 IST; save the confirmation. |
 | 6 | Optional: a field session today | Developer | The checklist asks for an external MCP client to finish a task "today". The last one was on 26 Nov. |

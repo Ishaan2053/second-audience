@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Experiment error-style-v1: final results by arm</title>
+  <desc id="d">Mean tool calls per session: informative 4.358, prescriptive 3.737 (14.2% fewer, win probability 1.000). Completed correctly: informative 95 of 95 (100%), prescriptive 74 of 80 (92.5%), credible interval entirely below zero. Decision: keep control.</desc>
+  <style>
+    .surface { fill: #ffffff; }
+    .ink { fill: #191919; }
+    .ink2 { fill: #666666; }
+    .grid { stroke: #e7e7e7; }
+    .base { stroke: #c2c2c2; }
+    .control { fill: #257de0; }
+    .presc { fill: #f47230; }
+    .good { fill: #006c10; }
+    .bad { fill: #b3261e; }
+    @media (prefers-color-scheme: dark) {
+      .surface { fill: #191919; }
+      .ink { fill: #efefef; }
+      .ink2 { fill: #9c9c9c; }
+      .grid { stroke: #303030; }
+      .base { stroke: #474747; }
+      .control { fill: #338ced; }
+      .presc { fill: #e76624; }
+      .good { fill: #0aac23; }
+      .bad { fill: #eb6263; }
+    }
+    text { font-size: 14px; }
+    .h { font-size: 16px; font-weight: 600; }
+    .s { font-size: 13px; }
+    .v { font-size: 14px; font-weight: 600; }
+  </style>
+  <rect class="surface" x="0" y="0" width="880" height="360" rx="12"/>
+
+  <!-- Legend -->
+  <rect class="control" x="32" y="22" width="12" height="12" rx="2"/>
+  <text class="ink2 s" x="50" y="33">Informative (control), n = 95</text>
+  <rect class="presc" x="262" y="22" width="12" height="12" rx="2"/>
+  <text class="ink2 s" x="280" y="33">Prescriptive, n = 80</text>
+
+  <!-- Panel 1: tool calls per session (0 to 5) -->
+  <text class="ink h" x="32" y="76">Tool calls per session</text>
+  <text class="ink2 s" x="32" y="96">Primary metric, lower is better</text>
+  <!-- plot area x 32..412, baseline y 300, scale 0..5 => 180px tall (36 px per call) -->
+  <line class="grid" x1="64" x2="412" y1="120" y2="120"/>
+  <line class="grid" x1="64" x2="412" y1="192" y2="192"/>
+  <line class="grid" x1="64" x2="412" y1="264" y2="264"/>
+  <text class="ink2 s" x="56" y="124" text-anchor="end">5</text>
+  <text class="ink2 s" x="56" y="196" text-anchor="end">3</text>
+  <text class="ink2 s" x="56" y="268" text-anchor="end">1</text>
+  <!-- control 4.358 => 156.9px ; prescriptive 3.737 => 134.5px -->
+  <path class="control" d="M104 300 V147.1 a4 4 0 0 1 4 -4 H180 a4 4 0 0 1 4 4 V300 Z"/>
+  <path class="presc" d="M232 300 V169.5 a4 4 0 0 1 4 -4 H308 a4 4 0 0 1 4 4 V300 Z"/>
+  <line class="base" x1="64" x2="412" y1="300" y2="300" stroke-width="1"/>
+  <text class="ink v" x="144" y="135" text-anchor="middle">4.36</text>
+  <text class="ink v" x="272" y="157" text-anchor="middle">3.74</text>
+  <text class="ink2 s" x="144" y="320" text-anchor="middle">Informative</text>
+  <text class="ink2 s" x="272" y="320" text-anchor="middle">Prescriptive</text>
+  <text class="good s" x="32" y="346">✓ 14.2% fewer calls · win probability 1.000</text>
+
+  <!-- Panel 2: completed correctly (0 to 100%) -->
+  <text class="ink h" x="468" y="76">Tasks completed correctly</text>
+  <text class="ink2 s" x="468" y="96">Guardrail, must not decrease</text>
+  <line class="grid" x1="500" x2="848" y1="120" y2="120"/>
+  <line class="grid" x1="500" x2="848" y1="210" y2="210"/>
+  <text class="ink2 s" x="492" y="124" text-anchor="end">100%</text>
+  <text class="ink2 s" x="492" y="214" text-anchor="end">50%</text>
+  <!-- 100% => 180px ; 92.5% => 166.5px -->
+  <path class="control" d="M540 300 V124 a4 4 0 0 1 4 -4 H616 a4 4 0 0 1 4 4 V300 Z"/>
+  <path class="presc" d="M668 300 V137.5 a4 4 0 0 1 4 -4 H744 a4 4 0 0 1 4 4 V300 Z"/>
+  <line class="base" x1="500" x2="848" y1="300" y2="300" stroke-width="1"/>
+  <text class="surface v" x="580" y="144" text-anchor="middle" style="fill:#ffffff">95/95</text>
+  <text class="surface v" x="708" y="157" text-anchor="middle" style="fill:#ffffff">74/80</text>
+  <text class="ink2 s" x="580" y="320" text-anchor="middle">Informative</text>
+  <text class="ink2 s" x="708" y="320" text-anchor="middle">Prescriptive</text>
+  <text class="bad s" x="468" y="346">✗ −7.5% · 95% credible interval entirely below zero</text>
+</svg>
