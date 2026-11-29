@@ -165,8 +165,8 @@ differs, controlled by the JSON value of the `error_style` flag. Real payloads f
 ```json
 {"error": {
   "code": "ROOM_CONFLICT",
-  "message": "Room R3 is already booked
-    11:00-12:00 on 2027-03-18."}}
+  "message":
+    "Room R3 is already booked 11:00-12:00 on 2027-03-18."}}
 ```
 
 </td><td valign="top">
@@ -174,8 +174,8 @@ differs, controlled by the JSON value of the `error_style` flag. Real payloads f
 ```json
 {"error": {
   "code": "ROOM_CONFLICT",
-  "message": "Room R3 is already booked
-    11:00-12:00 on 2027-03-18."},
+  "message":
+    "Room R3 is already booked 11:00-12:00 on 2027-03-18."},
  "suggestion": {
   "room_id": "R3", "date": "2027-03-18",
   "start": "12:00", "end": "13:00",
