@@ -234,5 +234,9 @@ winning variation, chance to be best or lift yet.
 
 ![Interim results summary and analysis table](img/flagsmith-results-interim.png)
 
-[SA-17 PLACEHOLDER: `docs/img/flagsmith-results.png`, the results page at the final cut-off
-(per-metric lift, credible intervals and win probability)]
+![Final results page: experiment completed, control rolled out](img/flagsmith-results.png)
+
+The final results page, captured 2026-11-29 after the experiment ended. Flagsmith shows only
+the primary metric here, so its banner names prescriptive the winner; the guardrail on
+correct completion (sections 2 and 3) is why control was kept, as the rollout card shows. The
+enrollment chart is Flagsmith's snapshot from 28 Nov 10:58 UTC, not the final counts.
