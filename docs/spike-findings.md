@@ -783,6 +783,12 @@ Checked 2026-11-28 with read-only `flagsmith api` calls.
   `SA_WEBHOOK_TOKEN` is used as that secret and the path stays fixed.
 - **Slack and GitHub integration endpoints answer 200** on the free plan (empty lists);
   both still need an OAuth sign-in in the dashboard.
+- **Update 2026-11-29 (SA-22a): the free plan does deliver audit events, in an envelope.**
+  With the webhook created through `organisations/42163/webhooks/` (id 1592), toggling
+  `field_limits` in Development produced four signed deliveries within seconds, all accepted.
+  Every stored field was null: the delivered body does not carry the event fields at the top
+  level, as the audit-log docs show, but (like Flagsmith's environment webhooks) under `data`
+  beside `event_type`. The route now reads both shapes.
 
 ## Per-model rollout on Development (SA-21)
 

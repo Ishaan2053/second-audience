@@ -38,6 +38,17 @@ EVENT: dict[str, Any] = {
     "related_object_type": "FEATURE_STATE",
 }
 
+TRIMMED: dict[str, Any] = {
+    "created_date": EVENT["created_date"],
+    "log": EVENT["log"],
+    "related_object_type": "FEATURE_STATE",
+    "related_object_id": 99,
+    "related_object_uuid": None,
+    "project": {"id": 56456, "name": "second-audience"},
+    "environment": {"id": 120771, "name": "Development"},
+    "author_id": 7,
+}
+
 
 @asynccontextmanager
 async def serve(
@@ -88,18 +99,28 @@ async def test_valid_signed_event_is_stored_trimmed(tmp_path: Path) -> None:
     row = stored[0]
     assert (row.action, row.experiment_slug, row.approved_by) == (FLAGSMITH_AUDIT, None, None)
     detail = json.loads(row.detail)
-    assert detail == {
-        "created_date": EVENT["created_date"],
-        "log": EVENT["log"],
-        "related_object_type": "FEATURE_STATE",
-        "related_object_id": 99,
-        "related_object_uuid": None,
-        "project": {"id": 56456, "name": "second-audience"},
-        "environment": {"id": 120771, "name": "Development"},
-        "author_id": 7,
-    }
+    assert detail == {**TRIMMED, "event_type": None}
     assert "dev@example.com" not in row.detail
     assert "JDfx" not in row.detail
+
+
+async def test_event_in_flagsmiths_envelope_is_unwrapped(tmp_path: Path) -> None:
+    # What Flagsmith actually delivers (observed 2026-11-29), unlike its audit-log docs.
+    body = json.dumps({"data": EVENT, "event_type": "AUDIT_LOG_CREATED"}).encode()
+    async with serve(tmp_path) as (server, engine):
+        response = await post(server, body, sign(SECRET, body))
+        stored = rows(engine)
+    assert response.status_code == 200
+    [row] = stored
+    assert json.loads(row.detail) == {**TRIMMED, "event_type": "AUDIT_LOG_CREATED"}
+    assert "dev@example.com" not in row.detail
+
+
+def test_unknown_shape_keeps_only_the_key_names() -> None:
+    record = trim({"payload": {"log": "secret value"}, "kind": "x", "k" * 100: 1})
+    assert record["unrecognised_keys"] == ["kind", "k" * 40, "payload"]
+    assert "secret value" not in json.dumps(record)
+    assert "unrecognised_keys" not in trim(EVENT)
 
 
 @pytest.mark.parametrize("signature", [None, "", "0" * 64, sign("another-secret-entirely", b"x")])

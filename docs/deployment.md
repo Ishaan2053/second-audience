@@ -275,7 +275,7 @@ API calls with the `flagsmith` CLI:
 
 | Integration | Free plan | Evidence |
 |---|---|---|
-| Audit-log webhook | API open; delivery unverified | `api/v1/organisations/42163/webhooks/` answers 200 and allows `POST`. But the subscription metadata reports `audit_log_visibility_days: 0`, `api/v1/audit/` returns no rows, and Flagsmith's dashboard code lists the audit log (`AUDIT`) as a Scale-Up feature. Whether events are delivered on the free plan is known only once the webhook is set up |
+| Audit-log webhook | Works | `api/v1/organisations/42163/webhooks/` answers 200 and allows `POST`, although the subscription metadata reports `audit_log_visibility_days: 0` and the dashboard code lists the audit log (`AUDIT`) as Scale-Up. Set up on 2026-11-29 (webhook 1592): events arrive within seconds of a change, signed, with the event under `data` (SA-22a) |
 | Slack | API open | `api/v1/environments/<key>/integrations/slack/` answers 200 (empty) |
 | GitHub | API open | `api/v1/organisations/42163/integrations/github/` answers 200 (empty) |
 
@@ -294,9 +294,8 @@ API calls with the `flagsmith` CLI:
    select at, detail from audit_log where action = 'flagsmith_audit' order by at desc limit 5;
    ```
 
-   No row means either the free plan does not deliver audit events or the secrets differ
-   (the server answers 401). Render's logs show `audit webhook refused: bad_signature` for the latter;
-   record which in this section.
+   Rows arrive within seconds (verified 2026-11-29). No row means the secrets differ: the
+   server answers 401 and Render's logs show `audit webhook refused: bad_signature`.
 
 **Slack and GitHub** need the developer's OAuth sign-in in the Flagsmith dashboard: Slack
 under the Development environment's **Integrations**, posting to a channel in the personal

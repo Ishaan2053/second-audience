@@ -763,10 +763,11 @@ receives Flagsmith's organisation audit-log webhook (`booking/audit_hook.py`). F
 the raw body with HMAC-SHA-256 under the webhook's secret and sends the hex digest in
 `X-Flagsmith-Signature`; the route uses `SA_WEBHOOK_TOKEN` as that secret. It refuses a body
 over 16 KiB (413, checked before the signature), a missing or wrong signature (401) and
-anything that is not a JSON object (400). A valid event is trimmed to typed, bounded fields
-(`created_date`, `log`, `related_object_type`, `related_object_id`, `related_object_uuid`,
-project and environment id and name, `author_id`; the author's email and name are dropped)
-and stored as an `audit_log` row with action `flagsmith_audit`, no slug and no approver. The
+anything that is not a JSON object (400). Flagsmith delivers the event under `data`, beside
+`event_type` (its audit-log docs show the fields at the top level; both shapes are read). A
+valid event is trimmed to typed, bounded fields (`event_type`, `created_date`, `log`, `related_object_type`, `related_object_id`, `related_object_uuid`,
+project and environment id and name, `author_id`; the author's email and name are dropped;
+if none of these fields is present, only the body's top-level key names are kept) and stored as an `audit_log` row with action `flagsmith_audit`, no slug and no approver. The
 content is stored and displayed only, never acted on. Without the token the route does not
 exist (404). `sa report` ends with an "Independent audit trail" table: each operator action
 that changed Flagsmith (`start`, `ship`, `ship_attempt`) paired with the nearest unused
