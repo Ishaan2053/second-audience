@@ -49,8 +49,8 @@ open, with their owner. The full picture is in [`PROJECT-STATE.md`](PROJECT-STAT
 - [x] Local setup, environment variable reference, test instructions.
 - [x] Honest limitations: lab population (mixed Gemini and Claude, amendment A1), reference
   server, sample size, field count.
-- [ ] Link to the demo video: 2 `SA-17 PLACEHOLDER` markers (README lines 10 and 371).
-  **Developer or agent, after upload.**
+- [x] Link to the demo video: <https://youtu.be/61mylo0vono>, with a thumbnail at the top of
+  the README (SA-17c).
 
 ## Demo video
 
@@ -62,7 +62,7 @@ Plan and verified shot states: [`demo-video-prep.md`](demo-video-prep.md).
   workaround 7a-B).
 - [ ] Flagsmith results page on screen.
 - [ ] Length within any limit stated on the submission form (target 3:00).
-- [ ] Uploaded and link tested in a private window.
+- [x] Uploaded: <https://youtu.be/61mylo0vono> (YouTube oEmbed answers without sign-in).
 
 ## Deployment
 
