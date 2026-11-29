@@ -1,6 +1,7 @@
 """Flagsmith's audit-log webhook: verify, trim and store each event in the ledger.
 
-Flagsmith posts one JSON object per audit-log event and, when the webhook has a secret, signs
+Flagsmith posts one JSON object per audit-log event (the event under `data`, beside
+`event_type`) and, when the webhook has a secret, signs
 the raw body with HMAC-SHA-256 in `X-Flagsmith-Signature` (hex). The route rejects a missing
 or wrong signature, oversized bodies and anything that is not a JSON object. The payload is
 untrusted data: only a fixed set of typed fields is kept, each cut to a bounded length, and
@@ -32,6 +33,11 @@ _TEXT_LIMITS = {
     "related_object_type": 40,
     "related_object_uuid": 64,
 }
+
+_EVENT_TYPE_LIMIT = 40
+_KNOWN_KEYS = (*_TEXT_LIMITS, "related_object_id", "project", "environment", "author")
+_MAX_KEYS = 20
+_KEY_NAME_LIMIT = 40
 
 Store = Callable[[str], None]
 """Writes the trimmed record (JSON) to the ledger."""
@@ -67,13 +73,25 @@ def _ref(value: Any) -> dict[str, Any] | None:
 
 
 def trim(payload: dict[str, Any]) -> dict[str, Any]:
-    """The fields kept from an audit event, typed and bounded; unknown keys are dropped."""
-    record: dict[str, Any] = {key: _text(payload.get(key), n) for key, n in _TEXT_LIMITS.items()}
-    record["related_object_id"] = _integer(payload.get("related_object_id"))
-    record["project"] = _ref(payload.get("project"))
-    record["environment"] = _ref(payload.get("environment"))
-    author = payload.get("author")
+    """The fields kept from an audit event, typed and bounded; unknown keys are dropped.
+
+    Flagsmith delivers the event inside `{"data": {...}, "event_type": ...}`, although its
+    audit-log docs show the fields at the top level; both shapes are read. When no known field
+    is found, the body's top-level key names (not values) are kept to diagnose the shape.
+    """
+    data = payload.get("data")
+    event = data if isinstance(data, dict) else payload
+    record: dict[str, Any] = {key: _text(event.get(key), n) for key, n in _TEXT_LIMITS.items()}
+    record["event_type"] = _text(payload.get("event_type"), _EVENT_TYPE_LIMIT)
+    record["related_object_id"] = _integer(event.get("related_object_id"))
+    record["project"] = _ref(event.get("project"))
+    record["environment"] = _ref(event.get("environment"))
+    author = event.get("author")
     record["author_id"] = _integer(author.get("id")) if isinstance(author, dict) else None
+    if not any(key in event for key in _KNOWN_KEYS):
+        record["unrecognised_keys"] = sorted(
+            key[:_KEY_NAME_LIMIT] for key in list(payload)[:_MAX_KEYS]
+        )
     return record
 
 
